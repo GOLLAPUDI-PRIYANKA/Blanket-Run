@@ -1,0 +1,19 @@
+# Kiro IDE workspace files
+.kiro/
+
+# Dependencies
+node_modules/
+
+# Environment / secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Coverage / logs / OS
+coverage/
+npm-debug.log*
+.DS_Store

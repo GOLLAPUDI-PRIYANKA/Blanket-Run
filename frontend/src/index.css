@@ -1,0 +1,131 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f4f6f9;
+  --surface:   #ffffff;
+  --border:    #d1d8e0;
+  --text:      #1a202c;
+  --muted:     #6b7280;
+  --primary:   #2563eb;
+  --success:   #16a34a;
+  --warn:      #d97706;
+  --danger:    #dc2626;
+  --radius:    8px;
+  --shadow:    0 1px 4px rgba(0,0,0,.12);
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+body { min-height: 100dvh; }
+
+/* ── Layout ── */
+.app-shell { display: flex; flex-direction: column; min-height: 100dvh; }
+.app-header {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .75rem 1.25rem;
+  background: var(--primary); color: #fff;
+  font-weight: 700; font-size: 1.1rem;
+}
+.app-logo { font-size: 1.4rem; }
+.app-user { margin-left: auto; font-weight: 400; font-size: .85rem; opacity: .85; }
+.app-signout { margin-left: .75rem; color: #fff !important; opacity: .85; }
+.app-main { flex: 1; padding: 1.25rem; max-width: 920px; margin: 0 auto; width: 100%; }
+
+/* ── Login ── */
+.login-screen {
+  min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  padding: 1rem;
+}
+.login-card { max-width: 400px; width: 100%; padding: 2rem; }
+.app-brand { font-size: 1.75rem; color: var(--primary); margin-bottom: .25rem; }
+.app-tagline { color: var(--muted); font-size: .9rem; margin-bottom: 1.25rem; }
+.login-form { display: flex; flex-direction: column; gap: .65rem; margin-bottom: 1rem; }
+.login-toggle { text-align: center; font-size: .9rem; color: var(--muted); }
+
+/* ── Cards / sections ── */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: .9rem 1.1rem; box-shadow: var(--shadow);
+}
+.section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.1rem 1.25rem;
+  display: flex; flex-direction: column; gap: .75rem; box-shadow: var(--shadow);
+}
+.section h3 { font-size: 1rem; font-weight: 600; }
+.screen { display: flex; flex-direction: column; gap: 1.5rem; }
+.unit-card { display: flex; flex-direction: column; gap: .5rem; }
+.unit-row { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.unit-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* ── Stock grid ── */
+.stock-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .75rem; }
+@media (max-width: 600px) { .stock-grid { grid-template-columns: 1fr; } }
+.stock-cell {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: .6rem .8rem;
+  display: flex; flex-direction: column; gap: .2rem;
+}
+.stock-label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing:.04em; }
+.stock-val { font-weight: 600; font-size: .95rem; }
+
+/* ── Forms ── */
+form, .role-form { display: flex; flex-direction: column; gap: .65rem; }
+label { display: flex; flex-direction: column; gap: .2rem; font-size: .9rem; font-weight: 500; }
+.inline-label { flex-direction: row; align-items: center; gap: .5rem; flex-wrap: wrap; }
+input, select {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: .45rem .7rem; font-size: .95rem; background: #fff;
+}
+input:focus, select:focus { outline: 2px solid var(--primary); }
+.hint { font-size: .8rem; color: var(--muted); }
+.stock-form { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: .75rem; }
+.stock-form label { flex: 1; min-width: 160px; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .45rem .9rem; border-radius: var(--radius);
+  font-size: .9rem; font-weight: 500; cursor: pointer;
+  border: none; transition: opacity .15s;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn--primary  { background: var(--primary); color: #fff; }
+.btn--success  { background: var(--success); color: #fff; }
+.btn--danger   { background: var(--danger);  color: #fff; }
+.btn--link     { background: none; color: var(--primary); padding: 0; text-decoration: underline; }
+.btn--dismiss  { background: none; border: none; font-size: 1.1rem; cursor: pointer; margin-left: auto; color: inherit; }
+.btn--nav      { background: var(--primary); color: #fff; text-decoration: none; }
+.btn--role     { background: var(--primary); color: #fff; padding: .75rem 1.5rem; font-size: 1rem; border-radius: var(--radius); }
+.role-buttons  { display: flex; gap: 1rem; flex-wrap: wrap; }
+.role-selection { max-width: 480px; margin: 2rem auto; padding: 2rem; }
+.role-chosen   { font-size: .9rem; color: var(--muted); display: flex; align-items: center; gap: .4rem; }
+.post-form .btn, .role-form .btn { align-self: flex-start; }
+.transport-select { display: flex; align-items: center; gap: .5rem; }
+.transport-select span { font-weight: 500; font-size: .9rem; }
+
+/* ── Badges ── */
+.badge { display: inline-block; padding: .18rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.badge--open      { background: #dbeafe; color: #1d4ed8; }
+.badge--claimed   { background: #fef3c7; color: #b45309; }
+.badge--picked-up { background: #ede9fe; color: #6d28d9; }
+.badge--delivered { background: #dcfce7; color: #15803d; }
+.badge--cancelled { background: #f3f4f6; color: #6b7280; }
+
+/* ── Tags ── */
+.tag       { font-size: .78rem; background: #f1f5f9; border-radius: 999px; padding: .15rem .5rem; }
+.tag--warn { background: #fef3c7; color: var(--warn); }
+
+/* ── Banners ── */
+.banner        { padding: .6rem .9rem; border-radius: var(--radius); font-size: .9rem; display: flex; align-items: center; gap: .5rem; }
+.banner--alert { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.banner--error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* ── Misc ── */
+.splash { text-align: center; padding: 4rem; color: var(--muted); }
+.empty  { color: var(--muted); font-size: .9rem; }
+h2 { font-size: 1.25rem; font-weight: 700; }
