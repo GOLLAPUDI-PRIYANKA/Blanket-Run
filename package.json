@@ -1,0 +1,18 @@
+{
+  "name": "blanket-run",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Blanket Run - Supabase + React app. Frontend lives in frontend/.",
+  "scripts": {
+    "seed": "tsx scripts/seed.ts",
+    "test:property": "vitest --run tests/property"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "fast-check": "^5.0.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
